@@ -1,0 +1,22 @@
+// Manual mode: the button updates; the Settings switch turns hourly updates on and off. Run with MANUAL=1.
+await window.Coach._ready;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const q = s => document.querySelector(s), tid = t => q('[data-testid="' + t + '"]');
+const settle = async () => { for (let i = 0; i < 80; i++) { const s = window.Coach._state; if (s.plan && !s.busy && !s.aiBusy && s.ai.status !== 'loading' && !s.cal.syncing) break; await wait(250); } await wait(400); };
+const S = window.Coach._state, out = {};
+await wait(1500);
+out.open = { manual: S.manual, plan: !!S.plan, card: !!tid('card-need-update') };
+tid('button-update-first').click(); await wait(200);
+out.during = { waiting: !!tid('card-updating'), updated: q('#updated').textContent };
+await settle();
+out.afterButton = { plan: !!S.plan, ai: S.ai.status, updated: q('#updated').textContent, note: (q('[data-testid=card-plan7] .title-note') || {}).textContent };
+tid('button-feel-tired').click(); await wait(800);
+out.feel = { ai: S.ai.status, aiBusy: !!S.aiBusy };
+window.Coach._settingsTab('app'); await wait(500);
+const box = q('#f-autoUpdate');
+out.toggle = { present: !!box, checked: box && box.checked };
+box.click(); tid('button-save-settings').click(); await wait(1500); await settle();
+out.autoOn = { manual: S.manual, saved: S.settings.autoUpdate, updated: q('#updated').textContent, note: (q('[data-testid=card-plan7] .title-note') || {}).textContent };
+q('#f-autoUpdate').click(); tid('button-save-settings').click(); await wait(1200);
+out.autoOff = { manual: S.manual, saved: S.settings.autoUpdate, updated: q('#updated').textContent };
+return JSON.stringify(out);

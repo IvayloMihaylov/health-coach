@@ -1,0 +1,5 @@
+build/
+signing/
+.DS_Store
+web/icon-*.png
+nas/cacert.pem

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Health Coach</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Health Coach">
+<meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181B" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-left">
+    <h1 id="date">Health Coach</h1>
+    <p id="nowline" class="muted"></p>
+  </div>
+  <div class="top-right">
+    <span id="updated" class="muted small" role="status"></span>
+    <button id="btn-refresh" class="btn primary" type="button" data-act="refresh" data-testid="button-refresh" title="Read Garmin, the forecast and the radar, and write a new coach’s review"><span class="ic" data-icon="refresh"></span><span>Update everything</span></button>
+    <button id="btn-help" class="btn nas-only" type="button" data-act="help" data-testid="button-help"><span class="ic" data-icon="info"></span><span>How it works</span></button>
+    <button id="btn-settings" class="btn" type="button" data-act="settings" data-testid="button-settings"><span class="ic" data-icon="settings"></span><span>Settings</span></button>
+  </div>
+</header>
+
+<div id="banners"></div>
+
+<main id="app">
+  <div class="loading" id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Getting your forecast and Garmin data…</p>
+  </div>
+</main>
+
+<div class="overlay" id="settings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <header class="sheet-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="btn ghost" data-act="settings-close" data-testid="button-close-settings">Close</button>
+    </header>
+    <nav class="tabs" role="tablist" id="settings-tabs">
+      <button type="button" role="tab" class="tab" data-tab="keys" aria-selected="true">Connections</button>
+      <button type="button" role="tab" class="tab" data-tab="cal" aria-selected="false" data-testid="tab-calendar">Calendar</button>
+      <button type="button" role="tab" class="tab" data-tab="rules" aria-selected="false">Your rules</button>
+      <button type="button" role="tab" class="tab" data-tab="you" aria-selected="false">About you</button>
+      <button type="button" role="tab" class="tab" data-tab="app" aria-selected="false">App</button>
+    </nav>
+    <div class="sheet-body" id="settings-body"></div>
+    <footer class="sheet-foot">
+      <span id="settings-msg" class="muted small" role="status"></span>
+      <button type="button" class="btn primary" data-act="settings-save" data-testid="button-save-settings">Save changes</button>
+    </footer>
+  </div>
+</div>
+
+<div class="overlay" id="help" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <header class="sheet-head">
+      <h2 id="help-title">How the coach decides</h2>
+      <button type="button" class="btn ghost" data-act="help-close">Close</button>
+    </header>
+    <div class="sheet-body prose" id="help-body"></div>
+  </div>
+</div>
+
+<script src="bridge.js"></script>
+<script src="lib/util.js"></script>
+<script src="lib/forecast.js"></script>
+<script src="lib/garmin.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/advice.js"></script>
+<script src="lib/intervals.js"></script>
+<script src="lib/ai.js"></script>
+<script src="lib/custom.js"></script>
+<script src="lib/radar.js"></script>
+<script src="lib/calendar.js"></script>
+<script src="icons.js"></script>
+<script src="radar.js"></script>
+<script src="view.js"></script>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

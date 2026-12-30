@@ -54,6 +54,10 @@ Weather, geocoding and radar need no key.
 
 The defaults are examples: the place (Greenwich), the daily walk (08:00 to 10:00), body weight, protein target and diet notes. Change them in Settings. The built-in food ideas follow a low-FODMAP pattern; the diet notes in Settings are passed to the AI coach.
 
+## Privacy
+
+Everything is kept on your own Mac or server; there is no developer server and no tracking. Data goes only to the services you connect and the weather and map providers. [PRIVACY.md](PRIVACY.md) lists exactly what each one receives.
+
 ## Layout
 
 - `web/` the whole interface and planning logic (plain JavaScript, no build step), shared by both versions
@@ -70,3 +74,14 @@ MANUAL=1 ./tests/ui.sh lifted manual 1240x1500 full 13:20 light tests/ui-manual.
 ```
 
 The fixtures are invented data, not anyone's real readings.
+
+## Credits
+
+- Weather data by [Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app blends several of its models, so the figures shown are derived from that data. The [Open-Meteo licence page](https://open-meteo.com/en/licence) lists the national weather services behind it.
+- Weather radar data by [RainViewer](https://www.rainviewer.com/). Its [free API](https://www.rainviewer.com/api.html) is for personal and educational use.
+- Radar base map: Esri, HERE, Garmin, © OpenStreetMap contributors.
+- UK postcode search: [postcodes.io](https://postcodes.io/).
+
+## Licence
+
+[MIT](LICENSE) for the code. The weather, radar and map data keep their providers' own terms, so check those before any commercial use.

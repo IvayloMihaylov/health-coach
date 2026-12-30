@@ -4,6 +4,8 @@ A personal training planner that reads your Garmin data and the weather, then su
 
 General fitness guidance only, not medical advice. Not affiliated with Garmin, Intervals.icu, Google or OpenAI.
 
+Buy me a coffee-style small donations are welcome and help me maintain the app.  https://ko-fi.com/ivomihaylov
+
 ## What it does
 
 - Reads sleep, HRV, Body Battery, resting heart rate, stress, training load and recent activities through the Garmin Personal API (read-only).
